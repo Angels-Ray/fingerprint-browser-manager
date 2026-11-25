@@ -1,0 +1,29 @@
+[package]
+name = "fpbm"
+version = "0.1.0"
+description = "指纹浏览器管理器"
+authors = ["Angels-Ray"]
+edition = "2021"
+rust-version = "1.90.0"
+
+[lib]
+name = "fpbm_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2.12", features = [] }
+tauri-plugin-dialog = "2.8"
+tauri-plugin-opener = "2.7"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4"] }
+ureq = { version = "2", features = ["native-certs", "proxy-from-env"] }
+zip = { version = "2.2", default-features = false, features = ["deflate"] }
+
+[target.'cfg(unix)'.dependencies]
+nix = { version = "0.30", features = ["signal", "process"] }
