@@ -14,12 +14,21 @@ concurrency:
 
 jobs:
   publish:
-    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: ubuntu-22.04
+            bundles: deb
+          - platform: windows-latest
+            bundles: nsis
+    runs-on: ${{ matrix.platform }}
 
     steps:
       - uses: actions/checkout@v7
 
       - name: Install Linux dependencies
+        if: matrix.platform == 'ubuntu-22.04'
         run: |
           sudo apt-get update
           sudo apt-get install -y \
@@ -47,6 +56,7 @@ jobs:
         run: npm ci
 
       - name: Check tag matches version
+        shell: bash
         run: |
           version=$(node -p "require('./package.json').version")
           tauri_version=$(node -p "require('./src-tauri/tauri.conf.json').version")
@@ -67,14 +77,14 @@ jobs:
           tagName: ${{ github.ref_name }}
           releaseName: "指纹浏览器管理器 v__VERSION__"
           releaseBody: |
-            下载 `fpbm_*.deb` 后执行：
+            Windows：下载 `fpbm_*_x64-setup.exe` 安装。
+
+            Linux：下载 `fpbm_*.deb` 后执行：
 
             ```bash
             sudo dpkg -i fpbm_*.deb
             ```
-
-            目前仅支持 Linux。
           releaseDraft: false
           prerelease: false
           retryAttempts: 2
-          args: --bundles deb
+          args: --bundles ${{ matrix.bundles }}

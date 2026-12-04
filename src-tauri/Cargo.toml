@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "指纹浏览器管理器"
 authors = ["Angels-Ray"]
 edition = "2021"
-rust-version = "1.90.0"
+rust-version = "1.95.0"
 
 [lib]
 name = "fpbm_lib"
@@ -27,3 +27,6 @@ zip = { version = "2.2", default-features = false, features = ["deflate"] }
 
 [target.'cfg(unix)'.dependencies]
 nix = { version = "0.30", features = ["signal", "process"] }
+
+[target.'cfg(windows)'.dependencies]
+sysinfo = { version = "0.40", default-features = false, features = ["system"] }

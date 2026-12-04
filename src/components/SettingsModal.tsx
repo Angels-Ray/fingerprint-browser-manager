@@ -29,7 +29,7 @@ export function SettingsModal({
           <div className="field full">
             <label>Chrome 路径（留空自动探测）</label>
             <input
-              placeholder={suggestedPath || "例如：/path/to/fingerprint-chromium/chrome"}
+              placeholder={suggestedPath || "例如：fingerprint-chromium 的 chrome 可执行文件路径"}
               value={chromePath}
               onChange={(e) => onChromePathChange(e.target.value)}
             />

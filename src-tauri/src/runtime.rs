@@ -2,12 +2,6 @@ use crate::chrome::process;
 use crate::store::fs_store::FsStore;
 
 pub fn reconcile_running_profiles(store: &mut FsStore) {
-    #[cfg(not(target_os = "linux"))]
-    {
-        let _ = store;
-        return;
-    }
-
     let Ok(index) = store.load_index() else {
         return;
     };
