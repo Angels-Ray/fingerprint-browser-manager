@@ -142,12 +142,17 @@ fn chrome_prodversion(chrome_path: Option<&Path>) -> String {
     "148.0.7778.215".to_string()
 }
 
+#[cfg(windows)]
+const UA_PLATFORM: &str = "Windows NT 10.0; Win64; x64";
+#[cfg(not(windows))]
+const UA_PLATFORM: &str = "X11; Linux x86_64";
+
 fn download_crx(id: &str, prodversion: &str) -> Result<Vec<u8>, String> {
     let url = format!(
         "https://clients2.google.com/service/update2/crx?response=redirect&prodversion={prodversion}&acceptformat=crx2,crx3&x=id%3D{id}%26uc"
     );
     let user_agent = format!(
-        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{prodversion} Safari/537.36"
+        "Mozilla/5.0 ({UA_PLATFORM}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{prodversion} Safari/537.36"
     );
     let agent = ureq::AgentBuilder::new()
         .timeout(Duration::from_secs(300))

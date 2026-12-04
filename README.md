@@ -19,8 +19,8 @@
 
 | 项 | 路径 |
 |----|------|
-| Chrome | 启动探测：`FPBM_CHROME_PATH` → `~/Application/fingerprint-chromium/chrome` 等 → 系统 chromium；也可在设置页填写 |
-| 数据目录 | 遵循 `XDG_DATA_HOME`，默认 `~/.local/share/fpbm` |
+| Chrome | 启动探测：`FPBM_CHROME_PATH` → Linux 上 `~/Application/fingerprint-chromium/chrome`、系统 Chrome/Chromium；Windows 上 `%USERPROFILE%\Application\fingerprint-chromium\chrome.exe`、`%LOCALAPPDATA%\fingerprint-chromium\chrome.exe`、`%PROGRAMFILES%\Google\Chrome\Application\chrome.exe` 等；也可在设置页填写 |
+| 数据目录 | Linux：遵循 `XDG_DATA_HOME`，默认 `~/.local/share/fpbm`；Windows：`%LOCALAPPDATA%\fpbm` |
 | 扩展库 | `<数据目录>/extensions/<id>/` |
 
 每个档案：
@@ -42,7 +42,9 @@
 6. 扩展名若为 `__MSG_*__`，会按 `_locales/<default_locale>/messages.json` 解析显示；缺失时回退 `en`
 7. 变更扩展后需停止并重新启动该档案才完整生效
 
-## 开发依赖（Linux）
+## 开发依赖
+
+Linux：
 
 ```bash
 sudo apt-get install -y \
@@ -54,9 +56,12 @@ sudo apt-get install -y \
   libgtk-3-dev
 ```
 
+Windows：安装 [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)
+（勾选「使用 C++ 的桌面开发」）和 WebView2 Runtime（Windows 11 已自带）。
+
 ## 运行
 
-需要 Rust 1.90+。目前仅支持 Linux；其他平台会拒绝启动、停止和删除档案。
+需要 Rust 1.95+，支持 Linux 与 Windows。
 
 ```bash
 cd /path/to/fingerprint-browser-manager
@@ -70,11 +75,13 @@ npm run tauri dev
 npm run tauri build
 ```
 
-产物在 `src-tauri/target/release/bundle/deb/`。
+产物在 `src-tauri/target/release/bundle/deb/`（Linux）或
+`src-tauri/target/release/bundle/nsis/`（Windows）。
 
 ## 发布
 
-推送 `v*` 标签会触发 GitHub Actions，构建 `.deb` 并发布到 GitHub Release。
+推送 `v*` 标签会触发 GitHub Actions，构建 `.deb` 和 Windows `.exe`
+安装包并发布到 GitHub Release。
 
 ```bash
 git tag v0.1.0

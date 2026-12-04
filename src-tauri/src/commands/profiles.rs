@@ -147,11 +147,6 @@ fn run_start(
     id: &str,
     extension_lock: &RwLock<()>,
 ) -> Result<ProfileDetail, String> {
-    #[cfg(not(target_os = "linux"))]
-    {
-        let _ = (store_arc, id, extension_lock);
-        return Err("当前版本仅支持 Linux".to_string());
-    }
     let _extension_guard = read_extension_lock(extension_lock);
 
     let (meta, chrome_path, extension_paths, user_data_dir) = {
@@ -214,12 +209,6 @@ fn run_start(
 }
 
 fn run_stop(store_arc: &SharedStore, id: &str) -> Result<ProfileDetail, String> {
-    #[cfg(not(target_os = "linux"))]
-    {
-        let _ = (store_arc, id);
-        return Err("当前版本仅支持 Linux".to_string());
-    }
-
     let (meta, user_data_dir) = {
         let store = lock_store(store_arc)?;
         let meta = store.load_meta(id)?;
@@ -416,11 +405,6 @@ pub async fn delete_profile(state: State<'_, AppState>, id: String) -> Result<()
     let store = state.store.clone();
     let locks = state.locks.clone();
     tauri::async_runtime::spawn_blocking(move || {
-        #[cfg(not(target_os = "linux"))]
-        {
-            let _ = (&store, &id, &locks);
-            return Err("当前版本仅支持 Linux".to_string());
-        }
         let profile_lock = locks.for_profile(&id);
         let _guard = lock_lifecycle(&profile_lock)?;
         let (dir, root) = {
