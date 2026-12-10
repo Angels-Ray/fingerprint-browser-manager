@@ -21,7 +21,7 @@ export function CreateModal({ form, busy, onChange, onClose, onCreate }: Props) 
       <div className="modal" onClick={(e) => e.stopPropagation()}>
         <h2>新建指纹档案</h2>
         <div className="hint">
-          创建后 seed / 平台 / 版本 / 语言时区会锁定，保证长期指纹稳定。
+          创建后 seed / 平台 / 语言时区锁定，保证长期指纹稳定。浏览器版本可在详情页调整。
         </div>
 
         <div className="section-title">基本</div>

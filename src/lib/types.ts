@@ -88,6 +88,7 @@ export interface CreateProfileRequest {
 
 export interface UpdateProfileRequest {
   name?: string | null;
+  brand_version?: string | null;
   proxy?: string | null;
   home_url?: string | null;
   notes?: string | null;

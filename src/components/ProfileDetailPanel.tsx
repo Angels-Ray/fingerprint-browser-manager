@@ -113,12 +113,6 @@ export function ProfileDetailPanel({
             <div className="readonly">{detail.platform_version}</div>
           </div>
           <div className="field">
-            <label>浏览器</label>
-            <div className="readonly">
-              {detail.brand} {detail.brand_version}
-            </div>
-          </div>
-          <div className="field">
             <label>语言</label>
             <div className="readonly">{detail.lang}</div>
           </div>
@@ -160,6 +154,17 @@ export function ProfileDetailPanel({
               value={editForm.proxy}
               onChange={(e) => onEditChange({ proxy: e.target.value })}
             />
+          </div>
+          <div className="field full">
+            <label>浏览器版本（UA）</label>
+            <input
+              placeholder="例如：150.0.7871.186"
+              value={editForm.brand_version}
+              onChange={(e) => onEditChange({ brand_version: e.target.value })}
+            />
+            <div className="hint">
+              fingerprint-chromium 升级后改成实际版本。重启档案生效。
+            </div>
           </div>
           <div className="field full">
             <label>启动主页（可选）</label>

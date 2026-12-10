@@ -221,6 +221,8 @@ pub struct UpdateProfileRequest {
     #[serde(default)]
     pub name: Option<String>,
     #[serde(default)]
+    pub brand_version: Option<String>,
+    #[serde(default)]
     pub proxy: Option<String>,
     #[serde(default)]
     pub home_url: Option<String>,
@@ -265,6 +267,22 @@ pub fn default_brand_version(platform: &str) -> &'static str {
         "macos" => "148.0.1396.25",
         _ => "148.0.7778.215",
     }
+}
+
+pub fn normalize_brand_version(raw: &str) -> Result<String, String> {
+    let value = raw.trim();
+    if value.is_empty() {
+        return Err("浏览器版本不能为空".to_string());
+    }
+    let parts: Vec<&str> = value.split('.').collect();
+    let valid = (1..=4).contains(&parts.len())
+        && parts
+            .iter()
+            .all(|part| !part.is_empty() && part.chars().all(|ch| ch.is_ascii_digit()));
+    if !valid {
+        return Err("浏览器版本只能由 1 到 4 段数字组成，例如 150.0.7871.186".to_string());
+    }
+    Ok(value.to_string())
 }
 
 pub fn default_accept_lang(lang: &str) -> String {
