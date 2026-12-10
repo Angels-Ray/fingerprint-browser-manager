@@ -84,8 +84,8 @@ npm run tauri build
 安装包并发布到 GitHub Release。
 
 ```bash
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.2.0
+git push origin v0.2.0
 ```
 
 标签版本需要与 `package.json`、`src-tauri/tauri.conf.json` 的 `version` 一致。
