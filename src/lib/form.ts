@@ -5,6 +5,7 @@ export type CreateForm = CreateProfileRequest & { seed_text: string };
 
 export type EditForm = {
   name: string;
+  brand_version: string;
   proxy: string;
   home_url: string;
   notes: string;
@@ -30,6 +31,7 @@ export const emptyCreate = (platform: Platform = "windows"): CreateForm => {
 
 export function editFormFromDetail(d: {
   name: string;
+  brand_version: string;
   proxy: string;
   home_url: string;
   notes: string;
@@ -37,6 +39,7 @@ export function editFormFromDetail(d: {
 }): EditForm {
   return {
     name: d.name,
+    brand_version: d.brand_version,
     proxy: d.proxy,
     home_url: d.home_url,
     notes: d.notes,

@@ -115,6 +115,7 @@ function App() {
   const [createForm, setCreateForm] = useState<CreateForm>(emptyCreate);
   const [editForm, setEditForm] = useState<EditForm>({
     name: "",
+    brand_version: "",
     proxy: "",
     home_url: "",
     notes: "",
@@ -411,6 +412,7 @@ function App() {
       setBusy("save");
       const d = await api.updateProfile(id, {
         name: editForm.name,
+        brand_version: editForm.brand_version,
         proxy: editForm.proxy,
         home_url: editForm.home_url,
         notes: editForm.notes,

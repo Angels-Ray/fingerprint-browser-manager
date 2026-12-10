@@ -95,13 +95,15 @@ fn build_meta(req: &CreateProfileRequest) -> Result<ProfileMeta, String> {
         .filter(|value| !value.is_empty())
         .map(str::to_string)
         .unwrap_or_else(|| default_platform_version(platform).to_string());
-    let brand_version = req
+    let brand_version = match req
         .brand_version
         .as_deref()
         .map(str::trim)
         .filter(|value| !value.is_empty())
-        .map(str::to_string)
-        .unwrap_or_else(|| default_brand_version(platform).to_string());
+    {
+        Some(value) => normalize_brand_version(value)?,
+        None => default_brand_version(platform).to_string(),
+    };
     let accept_lang = req
         .accept_lang
         .as_deref()
@@ -369,6 +371,9 @@ pub fn update_profile(
             return Err("档案名称不能为空".to_string());
         }
         meta.name = name.to_string();
+    }
+    if let Some(brand_version) = req.brand_version {
+        meta.brand_version = normalize_brand_version(&brand_version)?;
     }
     if let Some(proxy) = req.proxy {
         meta.proxy = proxy.trim().to_string();

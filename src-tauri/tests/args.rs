@@ -63,6 +63,20 @@ fn drops_unsafe_home_url() {
 }
 
 #[test]
+fn validates_brand_version() {
+    use fpbm_lib::domain::normalize_brand_version;
+
+    assert_eq!(
+        normalize_brand_version("150.0.7871.186").unwrap(),
+        "150.0.7871.186"
+    );
+    assert_eq!(normalize_brand_version("150").unwrap(), "150");
+    assert!(normalize_brand_version("").is_err());
+    assert!(normalize_brand_version("150.a").is_err());
+    assert!(normalize_brand_version("1.2.3.4.5").is_err());
+}
+
+#[test]
 fn validates_home_url() {
     use fpbm_lib::domain::{is_safe_home_url, normalize_home_url};
 
